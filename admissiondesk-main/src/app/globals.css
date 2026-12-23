@@ -6,26 +6,26 @@
 */
 
 :root {
-  --ivory: #f3f7fb;
-  --ivory-deep: #e5edf5;
+  --ivory: #f7fbff;
+  --ivory-deep: #eaf3ff;
   --cream: #ffffff;
-  --parchment: #eaf1f7;
-  --rule: #c8d7e4;
-  --rule-soft: #dce6ef;
+  --parchment: #eff7ff;
+  --rule: #cbdcf0;
+  --rule-soft: #e1ebf7;
 
-  --forest: #17617b;
-  --forest-deep: #123b5d;
-  --forest-ink: #0a263d;
-  --moss: #287e91;
-  --sage: #79a6b5;
+  --forest: #2563eb;
+  --forest-deep: #102b57;
+  --forest-ink: #0b1f43;
+  --moss: #3b82f6;
+  --sage: #8db8f5;
 
-  --gold: #ef765e;
-  --gold-deep: #b84d3b;
-  --gold-soft: #ff9a82;
+  --gold: #2563eb;
+  --gold-deep: #1d4ed8;
+  --gold-soft: #60a5fa;
 
-  --ink: #142638;
-  --ink-soft: #354b5e;
-  --muted: #657b8d;
+  --ink: #142b4d;
+  --ink-soft: #405675;
+  --muted: #687d98;
 
   --background: var(--ivory);
   --foreground: var(--ink);
@@ -59,10 +59,10 @@
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
 
-  --font-display: var(--font-fraunces), "Fraunces", "EB Garamond", "Georgia",
-    serif;
-  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui,
-    -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display: var(--font-manrope), "Manrope", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -77,10 +77,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(1200px 700px at 80% -10%, rgba(14, 67, 50, 0.04), transparent 60%),
-    radial-gradient(900px 600px at -10% 0%, rgba(14, 67, 50, 0.03), transparent 60%),
-    var(--ivory);
+  background: var(--ivory);
   color: var(--ink);
   font-family: var(--font-sans);
   font-feature-settings: "ss01", "cv11";
@@ -94,14 +91,15 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-feature-settings: "ss01", "ss02", "ss03";
-  letter-spacing: -0.012em;
-  font-variation-settings: "opsz" 144, "SOFT" 35;
+  font-feature-settings: "ss01", "ss02";
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
 .font-italic-serif {
   font-style: italic;
-  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 650;
 }
 
 .eyebrow {
@@ -110,14 +108,14 @@ h3 {
   letter-spacing: 0.32em;
   text-transform: uppercase;
   font-weight: 600;
-  color: var(--gold-deep);
+  color: var(--forest);
 }
 
 .rule-ornament {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--gold-deep);
+  color: var(--forest);
   font-family: var(--font-display);
   font-style: italic;
   font-size: 0.875rem;
@@ -159,7 +157,7 @@ h3 {
 /* Parchment band — light sage variation */
 .section-parchment {
   background: var(--parchment);
-  background-image: radial-gradient(ellipse 1200px 400px at 50% 50%, rgba(196, 146, 48, 0.05), transparent 70%);
+  background-image: linear-gradient(135deg, rgba(219, 234, 254, 0.45), transparent 65%);
   border-top: 1px solid var(--rule-soft);
   border-bottom: 1px solid var(--rule-soft);
 }
@@ -427,7 +425,7 @@ h3 {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 2rem;
-  color: var(--gold-deep);
+  color: var(--forest);
   line-height: 1;
 }
 
@@ -503,4 +501,22 @@ h3 {
 ::selection {
   background: rgba(15, 61, 46, 0.85);
   color: var(--ivory);
+}
+
+
+/* Blue-and-white admissions refresh */
+button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 3px;
+}
+::selection {
+  background: #dbeafe;
+  color: #102b57;
+}
+@media (max-width: 640px) {
+  h1 { line-height: 1.08; }
+  h2 { line-height: 1.15; }
 }
