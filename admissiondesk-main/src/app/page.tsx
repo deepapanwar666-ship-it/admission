@@ -30,8 +30,8 @@ export default function Home() {
         {/* Trust first → value second → sell colleges last */}
         <Hero />
         <TrustBar />
-        <Problem />
         <Solution />
+        <Problem />
         <Testimonials />
         <Partners />
         <WhyChooseUs />
