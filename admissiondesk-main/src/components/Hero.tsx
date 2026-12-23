@@ -1,109 +1,61 @@
 "use client";
 
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { ArrowRight, GraduationCap, MessageCircle, ShieldCheck, Users } from "lucide-react";
 import { dispatchHomePopup } from "./HomeLeadPopup";
 
 export function Hero() {
   return (
-    <section className="section relative overflow-hidden">
-      {/* Background atmosphere */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 900px 600px at 90% -10%, rgba(196,146,48,0.08), transparent 60%), radial-gradient(ellipse 700px 500px at 10% 90%, rgba(14,67,50,0.05), transparent 60%)",
-        }}
-      />
+    <section className="relative overflow-hidden bg-white">
+      <div className="container-x grid items-center gap-9 py-10 sm:py-14 lg:min-h-[430px] lg:grid-cols-2 lg:gap-12 lg:py-12">
+        <div className="relative z-10 max-w-2xl">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-blue-600 sm:text-sm">
+            Your goals. A brighter tomorrow.
+          </p>
+          <h1 className="max-w-[760px] text-[clamp(2.45rem,5.3vw,4.15rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-[#102b57]">
+            Find the right college. Build the future you want.
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Unbiased guidance for courses, colleges, and admissions.
+          </p>
 
-      <div className="container-x pt-10 pb-16 md:pt-5 md:pb-32 relative">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-          {/* ── Left: Headline block ── */}
-          <div className="lg:col-span-7">
-            <div className="rise rise-1">
-              <span className="rule-ornament">
-                Estd. {new Date().getFullYear() - 6} · Dehradun, Uttarakhand
-              </span>
-            </div>
-
-            <h1 className="rise rise-2 mt-4 md:mt-6 font-display text-[clamp(2rem,5.2vw,4.4rem)] leading-[1.02] tracking-[-0.015em] text-[color:var(--forest-deep)]">
-              Confused about your future?
-              <br />
-              Get unbiased college guidance from experts who put{" "}
-              <span className="font-italic-serif text-[color:var(--forest)]">
-                YOU first.
-              </span>
-            </h1>
-
-            <p className="rise rise-3 mt-5 md:mt-7 max-w-xl text-base md:text-lg leading-relaxed text-[color:var(--ink-soft)]">
-              We help students choose the right college, course, and career
-              path —{" "}
-              <span className="swash-underline font-medium text-[color:var(--ink)]">
-                without pressure or bias.
-              </span>
-            </p>
-
-            {/* Trust bullets */}
-            <ul className="rise rise-4 mt-6 md:mt-7 flex flex-wrap gap-x-6 gap-y-2.5">
-              {[
-                "Free 1-on-1 Counselling",
-                "12,000+ Students Guided",
-                "100% Honest Advice",
-              ].map((point) => (
-                <li
-                  key={point}
-                  className="flex items-center gap-2 text-sm md:text-base font-medium text-[color:var(--ink)]"
-                >
-                  <Check
-                    size={18}
-                    strokeWidth={2.5}
-                    className="text-[color:var(--forest)]"
-                    aria-hidden
-                  />
-                  {point}
-                </li>
-              ))}
-            </ul>
-
-            <div className="rise rise-5 mt-7 md:mt-9 flex flex-wrap gap-3">
-              <button type="button" onClick={dispatchHomePopup} className="btn-primary text-sm md:text-base py-3 md:py-3.5 px-5 md:px-7">
-                Get Free Counselling
-              </button>
-              <a href="#partners" className="btn-secondary text-sm md:text-base py-3 md:py-3.5 px-5 md:px-7">
-                Explore Universities
-              </a>
-            </div>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={dispatchHomePopup}
+              className="btn-primary inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-blue-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/15 transition hover:-translate-y-0.5 hover:bg-blue-700"
+            >
+              Get Free Counselling <ArrowRight size={19} aria-hidden />
+            </button>
+            <a
+              href="#partners"
+              className="btn-secondary inline-flex min-h-14 items-center justify-center rounded-lg border border-blue-500 bg-white px-7 py-3.5 text-base font-semibold text-blue-600 transition hover:bg-blue-50"
+            >
+              Explore Universities
+            </a>
           </div>
 
-          {/* ── Right: Admission guidance image — hidden on small, shown lg+ ── */}
-          <div className="hidden lg:block lg:col-span-5 relative">
-            <div className="rise rise-3 relative max-w-xl lg:ml-auto lg:-mr-8 xl:-mr-16 overflow-hidden rounded-[24px] card-elevated p-0">
-              <Image
-                src="/hero-admission-guidance.png"
-                alt="Admission counsellor guiding a student through top universities"
-                width={1536}
-                height={1024}
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="w-full h-auto object-cover"
-              />
-            </div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#18345f]">
+            <li className="inline-flex items-center gap-2"><Users size={21} className="text-blue-600" aria-hidden /> Personalized Guidance</li>
+            <li className="inline-flex items-center gap-2"><MessageCircle size={21} className="text-blue-600" aria-hidden /> Expert Counsellors</li>
+            <li className="inline-flex items-center gap-2"><ShieldCheck size={21} className="text-blue-600" aria-hidden /> Student-First Approach</li>
+          </ul>
+        </div>
 
-            {/* Decorative glow behind image */}
-            <div
-              aria-hidden
-              className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-[40px] opacity-30"
-              style={{
-                background:
-                  "radial-gradient(ellipse at center, rgba(196,146,48,0.10), transparent 70%)",
-              }}
+        <div className="relative mx-auto w-full max-w-[700px] lg:max-w-none">
+          <div className="absolute -inset-5 -z-10 rounded-[2rem] bg-blue-100/80 blur-2xl" aria-hidden />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-blue-50 shadow-[0_22px_60px_-28px_rgba(16,43,87,0.38)] ring-1 ring-blue-100">
+            <Image
+              src="/hero-admission-guidance.png"
+              alt="A student discussing university options with an admissions counsellor"
+              fill
+              priority
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              className="object-cover"
             />
           </div>
         </div>
       </div>
-
-      <div className="hairline" />
     </section>
   );
 }
