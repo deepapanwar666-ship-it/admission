@@ -11,8 +11,8 @@ export const SITE = {
   country: "India",
   phone: "+91 82736 25802",
   whatsapp: "918273625802",
-  email: "deepapawar666@gmail.com",
-  proprietor: "Deepa Pawar",
+  email: "deepapanwar666@gmail.com",
+  proprietor: "Deepa Panwar",
   udyamNumber: "Upcoming — to be updated after registration",
   address: {
     street: "Dummy Office Address",
