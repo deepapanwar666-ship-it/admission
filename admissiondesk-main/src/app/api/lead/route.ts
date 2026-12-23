@@ -72,8 +72,8 @@ export async function POST(request: NextRequest) {
     };
 
     const cleanUrl =
-      "https://script.google.com/macros/s/AKfycbxlW77Pdzl149vGwgyOoJ-c2r4OJZCD0GRTIKhddPpqeU-z15WMplFtpnO_NTpX1qWQ/exec";
-
+  "https://script.google.com/macros/s/AKfycbxbhLHYuFyh5ZjWKqEOM73lxNo_izh6nABwdq5DHSqhN1IXxNkT6evo3JfI3emL5LMe/exec";
+    
     // Send lead to Google Sheet
     const response = await fetch(cleanUrl, {
       method: "POST",
