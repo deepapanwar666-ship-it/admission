@@ -252,8 +252,8 @@ export function UUPageContent() {
                 <a href="tel:+918273625802" style={{ opacity: 0.85 }}>+91 82736 25802</a>
               </p>
               <p className="uu-footer-line">
-                <a href="mailto:deepapawar666@gmail.com" style={{ opacity: 0.85 }}>
-                  deepapawar666@gmail.com
+                <a href="mailto:deepapanwar666@gmail.com" style={{ opacity: 0.85 }}>
+                  deepapanwar666@gmail.com
                 </a>
               </p>
               <p className="uu-footer-line mt-3">{SITE.address.formatted}</p>
