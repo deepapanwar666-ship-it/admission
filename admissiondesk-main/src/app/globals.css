@@ -1,0 +1,506 @@
+@import "tailwindcss";
+
+/*
+  admissiondesk — premium academic theme.
+  Deep navy + cool ivory + coral accent. Editorial serif/sans pairing.
+*/
+
+:root {
+  --ivory: #f3f7fb;
+  --ivory-deep: #e5edf5;
+  --cream: #ffffff;
+  --parchment: #eaf1f7;
+  --rule: #c8d7e4;
+  --rule-soft: #dce6ef;
+
+  --forest: #17617b;
+  --forest-deep: #123b5d;
+  --forest-ink: #0a263d;
+  --moss: #287e91;
+  --sage: #79a6b5;
+
+  --gold: #ef765e;
+  --gold-deep: #b84d3b;
+  --gold-soft: #ff9a82;
+
+  --ink: #142638;
+  --ink-soft: #354b5e;
+  --muted: #657b8d;
+
+  --background: var(--ivory);
+  --foreground: var(--ink);
+
+  /* Stacked shadow system — multiple small offsets, never a single heavy drop */
+  --shadow-hairline: 0 0 0 1px rgba(15, 61, 46, 0.06);
+  --shadow-subtle: 0 1px 1px rgba(8, 36, 32, 0.04), 0 2px 2px rgba(8, 36, 32, 0.04), var(--shadow-hairline);
+  --shadow-card: 0 1px 1px rgba(8, 36, 32, 0.03), 0 2px 4px -2px rgba(8, 36, 32, 0.06), 0 8px 16px -6px rgba(8, 36, 32, 0.1), var(--shadow-hairline);
+  --shadow-float: 0 1px 1px rgba(8, 36, 32, 0.03), 0 4px 8px -3px rgba(8, 36, 32, 0.08), 0 12px 24px -8px rgba(8, 36, 32, 0.14), var(--shadow-hairline);
+  --shadow-modal: 0 1px 1px rgba(8, 36, 32, 0.04), 0 8px 16px -4px rgba(8, 36, 32, 0.1), 0 24px 48px -12px rgba(8, 36, 32, 0.2), var(--shadow-hairline);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-cream: var(--cream);
+  --color-parchment: var(--parchment);
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-ink: var(--forest-ink);
+  --color-moss: var(--moss);
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+
+  --font-display: var(--font-fraunces), "Fraunces", "EB Garamond", "Georgia",
+    serif;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+html {
+  background: var(--ivory);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(14, 67, 50, 0.04), transparent 60%),
+    radial-gradient(900px 600px at -10% 0%, rgba(14, 67, 50, 0.03), transparent 60%),
+    var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: hidden;
+}
+
+/* ── Typography ── */
+
+.font-display,
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01", "ss02", "ss03";
+  letter-spacing: -0.012em;
+  font-variation-settings: "opsz" 144, "SOFT" 35;
+}
+
+.font-italic-serif {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+.rule-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold-deep);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.875rem;
+}
+
+.rule-ornament::before,
+.rule-ornament::after {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 4.4rem;
+  line-height: 0.85;
+  float: left;
+  padding: 0.45rem 0.6rem 0 0;
+  color: var(--forest);
+}
+
+/* ── Section banding — deliberate polarity rhythm ── */
+
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Light band */
+.section-light {
+  background: var(--cream);
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+/* Parchment band — light sage variation */
+.section-parchment {
+  background: var(--parchment);
+  background-image: radial-gradient(ellipse 1200px 400px at 50% 50%, rgba(196, 146, 48, 0.05), transparent 70%);
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+/* Dark band — polarity flip for depth */
+.section-dark {
+  background: var(--forest-deep);
+  color: var(--ivory);
+  position: relative;
+}
+
+.section-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(244, 248, 244, 0.07) 1px, transparent 0);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* ── Container ── */
+
+.container-x {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ── Section dividers ── */
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rule) 25%,
+    var(--rule) 75%,
+    transparent
+  );
+}
+
+/* Decorative section separator — gold rule with center dot */
+.section-rule {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.section-rule::before,
+.section-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rule-soft));
+}
+
+.section-rule::after {
+  background: linear-gradient(90deg, var(--rule-soft), transparent);
+}
+
+.section-rule-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.5;
+  margin: 0 1rem;
+  flex: none;
+}
+
+/* ── Cards ── */
+
+.card-paper {
+  background: var(--cream);
+  border: 1px solid var(--rule-soft);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card-paper:hover {
+  box-shadow: var(--shadow-float);
+  transform: translateY(-2px);
+}
+
+/* Elevated card — for feature highlights */
+.card-elevated {
+  background: var(--cream);
+  border: 1px solid var(--rule-soft);
+  border-radius: 16px;
+  box-shadow: var(--shadow-float);
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card-elevated:hover {
+  box-shadow: var(--shadow-modal);
+  transform: translateY(-3px);
+}
+
+/* Dark surface card */
+.card-dark {
+  background: rgba(246, 239, 222, 0.04);
+  border: 1px solid rgba(246, 239, 222, 0.08);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Buttons ── */
+
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.6rem;
+  background: var(--forest);
+  color: var(--ivory);
+  border: 1px solid var(--forest-deep);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 1px 1px rgba(8, 36, 32, 0.06), 0 4px 8px -3px rgba(8, 36, 32, 0.15), 0 0 0 1px rgba(8, 36, 32, 0.08);
+}
+
+.btn-primary:hover {
+  background: var(--forest-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 2px rgba(8, 36, 32, 0.06), 0 8px 16px -4px rgba(8, 36, 32, 0.25), 0 0 0 1px rgba(8, 36, 32, 0.12);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.92rem 1.5rem;
+  background: transparent;
+  color: var(--forest-deep);
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.92rem 1.5rem;
+  background: #1f7a3a;
+  color: #fbf7eb;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 4px 12px -4px rgba(31, 122, 58, 0.35);
+}
+
+.btn-whatsapp:hover {
+  background: #186131;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.06), 0 8px 20px -4px rgba(31, 122, 58, 0.45);
+}
+
+/* Ghost button — for subtle actions */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--cream);
+  color: var(--forest);
+  border-color: var(--rule-soft);
+}
+
+/* ── Tags & Badges ── */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--cream);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.tag:hover {
+  border-color: var(--gold);
+  background: var(--ivory);
+}
+
+/* Stat badge — for highlighted numbers */
+.stat-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: var(--cream);
+  border: 1px solid var(--rule-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-subtle);
+}
+
+/* ── Decorative highlights ── */
+
+.swash-underline {
+  background-image: linear-gradient(
+    transparent 60%,
+    rgba(196, 146, 48, 0.3) 60%,
+    rgba(196, 146, 48, 0.3) 92%,
+    transparent 92%
+  );
+  padding: 0 0.05em;
+}
+
+/* Gold accent dot */
+.accent-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex: none;
+}
+
+.accent-dot-sm {
+  width: 4px;
+  height: 4px;
+}
+
+/* Number callout — for process steps */
+.number-callout {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--gold-deep);
+  line-height: 1;
+}
+
+/* ── Animations ── */
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rise-1 { animation-delay: 0.05s; }
+.rise-2 { animation-delay: 0.18s; }
+.rise-3 { animation-delay: 0.32s; }
+.rise-4 { animation-delay: 0.48s; }
+.rise-5 { animation-delay: 0.64s; }
+.rise-6 { animation-delay: 0.80s; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Form inputs ── */
+
+.field-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.4rem;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-input:focus,
+.field-select:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 4px rgba(15, 61, 46, 0.08);
+}
+
+.field-error {
+  color: #8a2418;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Selection ── */
+
+::selection {
+  background: rgba(15, 61, 46, 0.85);
+  color: var(--ivory);
+}
