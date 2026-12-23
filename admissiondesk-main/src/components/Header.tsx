@@ -68,7 +68,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-40">
       {/* Top bar */}
-      <div className="bg-[color:var(--forest-deep)] text-[color:var(--ivory)] text-xs">
+      <div className="hidden bg-[color:var(--forest-deep)] text-[color:var(--ivory)] text-xs">
         <div className="container-x flex items-center justify-between py-2">
           <p className="hidden md:block opacity-75">
             Counselling is available for selected universities. Talk to a
@@ -107,7 +107,7 @@ export function Header({
       </div>
 
       {/* Main nav */}
-      <div className="bg-[color:var(--ivory)]/90 backdrop-blur-lg border-b border-[color:var(--rule-soft)]">
+      <div className="bg-white/95 backdrop-blur-lg border-b border-blue-100 shadow-[0_2px_14px_-12px_rgba(16,43,87,0.35)]">
         <div className="container-x flex items-center justify-between py-1.5">
           {/* Logo */}
           <Link href="/" className="flex shrink-0 items-center group" aria-label={SITE.name}>
@@ -155,7 +155,7 @@ export function Header({
                   <a
                     key={`${link.href}-${link.label}`}
                     href={link.href}
-                    className="px-3.5 py-2 text-sm font-medium text-[color:var(--ink-soft)] rounded-full hover:bg-[color:var(--cream)] hover:text-[color:var(--forest)] transition-all"
+                    className="px-3.5 py-2 text-sm font-semibold text-slate-700 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-all"
                   >
                     {link.label}
                   </a>
@@ -179,7 +179,7 @@ export function Header({
               <WhatsAppIcon size={16} />
               <span className="hidden sm:inline">WhatsApp</span>
             </a>
-            <button type="button" onClick={dispatchHomePopup} className="btn-primary text-sm py-2.5 px-2.5 sm:px-5" aria-label={applyLabel}>
+            <button type="button" onClick={dispatchHomePopup} className="btn-primary rounded-lg bg-blue-600 text-sm font-semibold py-2.5 px-2.5 sm:px-5 hover:bg-blue-700" aria-label={applyLabel}>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" className="sm:hidden" aria-hidden>
                 <path d="M16.1 2.6a2.9 2.9 0 014.1 4.1L7.7 19.3l-4.1.7c-.7.1-1.2-.5-1.1-1.1l.7-4.1L16.1 2.6zM18.7 5.3a.9.9 0 00-1.3 0l-1 1 2.3 2.3 1-1a.9.9 0 000-1.3l-1-1zM6.3 15.3l-.4 2.6 2.6-.4 8.3-8.3-2.3-2.3-8.2 8.4z" />
               </svg>
