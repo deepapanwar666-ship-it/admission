@@ -1,0 +1,585 @@
+@import "tailwindcss";
+
+/*
+  admissiondesk — brand theme matched to the logo.
+  Deep indigo-purple (#341C6D) + vivid teal (#00B3A9) on soft lavender whites.
+  Editorial serif/sans pairing with a mesh-tinted canvas.
+*/
+
+:root {
+  /* ── Canvas — soft lavender-tinted whites ── */
+  --ivory: #fbfaff;
+  --ivory-deep: #f2effc;
+  --cream: #ffffff;
+  --parchment: #f6f3fe;
+  --rule: #d9d1f2;
+  --rule-soft: #ece7fa;
+
+  /* ── Brand purple — straight from the logo ── */
+  --forest: #341c6d;
+  --forest-deep: #241252;
+  --forest-ink: #160c39;
+  --moss: #4a2e8f;
+  --sage: #9b8acb;
+
+  /* ── Teal accent — the logo checkmark ── */
+  --gold: #00b3a9;
+  --gold-deep: #008a82;
+  --gold-soft: #45ddd1;
+
+  /* ── Ink — purple-tinted neutrals ── */
+  --ink: #231848;
+  --ink-soft: #4c4277;
+  --muted: #7c73a3;
+
+  --background: var(--ivory);
+  --foreground: var(--ink);
+
+  /* Stacked shadow system — purple-tinted, never a single heavy drop */
+  --shadow-hairline: 0 0 0 1px rgba(52, 28, 109, 0.07);
+  --shadow-subtle: 0 1px 1px rgba(35, 24, 72, 0.04), 0 2px 2px rgba(35, 24, 72, 0.04), var(--shadow-hairline);
+  --shadow-card: 0 1px 1px rgba(35, 24, 72, 0.03), 0 2px 4px -2px rgba(35, 24, 72, 0.07), 0 8px 16px -6px rgba(35, 24, 72, 0.1), var(--shadow-hairline);
+  --shadow-float: 0 1px 1px rgba(35, 24, 72, 0.03), 0 4px 8px -3px rgba(35, 24, 72, 0.09), 0 12px 24px -8px rgba(35, 24, 72, 0.14), var(--shadow-hairline);
+  --shadow-modal: 0 1px 1px rgba(35, 24, 72, 0.04), 0 8px 16px -4px rgba(35, 24, 72, 0.1), 0 24px 48px -12px rgba(35, 24, 72, 0.22), var(--shadow-hairline);
+
+  /* Brand gradients */
+  --grad-brand: linear-gradient(135deg, #341c6d 0%, #4a2e8f 100%);
+  --grad-brand-hover: linear-gradient(135deg, #241252 0%, #341c6d 100%);
+  --grad-accent: linear-gradient(135deg, #00b3a9 0%, #00d4c7 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-cream: var(--cream);
+  --color-parchment: var(--parchment);
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-ink: var(--forest-ink);
+  --color-moss: var(--moss);
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+
+  --font-display: var(--font-manrope), "Manrope", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  background: var(--ivory);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: hidden;
+}
+
+/* Ambient brand mesh — soft purple + teal glows behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(0, 179, 169, 0.09), transparent 62%),
+    radial-gradient(1000px 640px at -12% 4%, rgba(52, 28, 109, 0.08), transparent 60%),
+    radial-gradient(760px 520px at 50% 110%, rgba(74, 46, 143, 0.07), transparent 65%),
+    var(--ivory);
+}
+
+/* ── Typography ── */
+
+.font-display,
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01", "ss02";
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.font-italic-serif {
+  font-style: italic;
+  font-weight: 650;
+}
+
+/* Teal-inked eyebrow with a brand bullet */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--grad-accent);
+  box-shadow: 0 0 0 4px rgba(0, 179, 169, 0.16);
+  flex: none;
+}
+
+.rule-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold-deep);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.875rem;
+}
+
+.rule-ornament::before,
+.rule-ornament::after {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: var(--grad-accent);
+  border-radius: 2px;
+  opacity: 0.75;
+}
+
+/* Gradient brand text — purple → teal */
+.grad-text {
+  background: linear-gradient(100deg, #341c6d 0%, #4a2e8f 45%, #00b3a9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 4.4rem;
+  line-height: 0.85;
+  float: left;
+  padding: 0.45rem 0.6rem 0 0;
+  color: var(--forest);
+}
+
+/* ── Section banding — deliberate polarity rhythm ── */
+
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Light band */
+.section-light {
+  background: rgba(255, 255, 255, 0.78);
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  backdrop-filter: blur(6px);
+}
+
+/* Parchment band — soft lavender variation */
+.section-parchment {
+  background: var(--parchment);
+  background-image: linear-gradient(135deg, rgba(230, 224, 252, 0.65), rgba(227, 250, 248, 0.4) 70%, transparent);
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+/* Dark band — deep brand purple with teal glow */
+.section-dark {
+  background:
+    radial-gradient(720px 340px at 85% 0%, rgba(0, 179, 169, 0.16), transparent 60%),
+    radial-gradient(640px 420px at 5% 100%, rgba(74, 46, 143, 0.55), transparent 65%),
+    var(--forest-ink);
+  color: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(251, 250, 255, 0.07) 1px, transparent 0);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* ── Container ── */
+
+.container-x {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ── Section dividers ── */
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rule) 25%,
+    var(--rule) 75%,
+    transparent
+  );
+}
+
+/* Decorative section separator — teal rule with center dot */
+.section-rule {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.section-rule::before,
+.section-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rule-soft));
+}
+
+.section-rule::after {
+  background: linear-gradient(90deg, var(--rule-soft), transparent);
+}
+
+.section-rule-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--grad-accent);
+  opacity: 0.85;
+  margin: 0 1rem;
+  flex: none;
+}
+
+/* ── Cards ── */
+
+.card-paper {
+  background: var(--cream);
+  border: 1px solid var(--rule-soft);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease;
+}
+
+.card-paper:hover {
+  box-shadow: var(--shadow-float);
+  border-color: rgba(0, 179, 169, 0.35);
+  transform: translateY(-3px);
+}
+
+/* Elevated card — for feature highlights */
+.card-elevated {
+  background: var(--cream);
+  border: 1px solid var(--rule-soft);
+  border-radius: 18px;
+  box-shadow: var(--shadow-float);
+  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease;
+}
+
+.card-elevated:hover {
+  box-shadow: var(--shadow-modal);
+  border-color: rgba(0, 179, 169, 0.35);
+  transform: translateY(-3px);
+}
+
+/* Dark surface card */
+.card-dark {
+  background: rgba(251, 250, 255, 0.05);
+  border: 1px solid rgba(251, 250, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Buttons ── */
+
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.6rem;
+  background: var(--grad-brand);
+  color: #fff;
+  border: 1px solid rgba(22, 12, 57, 0.6);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 1px 1px rgba(22, 12, 57, 0.1), 0 6px 16px -6px rgba(52, 28, 109, 0.5),
+    0 0 0 1px rgba(52, 28, 109, 0.2);
+}
+
+.btn-primary:hover {
+  background: var(--grad-brand-hover);
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 2px 2px rgba(22, 12, 57, 0.1), 0 12px 26px -8px rgba(52, 28, 109, 0.55),
+    0 0 0 1px rgba(0, 179, 169, 0.35);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.92rem 1.5rem;
+  background: var(--cream);
+  color: var(--forest);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
+  box-shadow: var(--shadow-subtle);
+}
+
+.btn-secondary:hover {
+  background: var(--grad-brand);
+  border-color: var(--forest);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.92rem 1.5rem;
+  background: #1f7a3a;
+  color: #fbf7eb;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 4px 12px -4px rgba(31, 122, 58, 0.35);
+}
+
+.btn-whatsapp:hover {
+  background: #186131;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.06), 0 8px 20px -4px rgba(31, 122, 58, 0.45);
+}
+
+/* Ghost button — for subtle actions */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--cream);
+  color: var(--gold-deep);
+  border-color: rgba(0, 179, 169, 0.4);
+}
+
+/* ── Tags & Badges ── */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--cream);
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.tag:hover {
+  border-color: var(--gold);
+  background: rgba(0, 179, 169, 0.08);
+  color: var(--gold-deep);
+}
+
+/* Stat badge — for highlighted numbers */
+.stat-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: var(--cream);
+  border: 1px solid var(--rule-soft);
+  border-radius: 14px;
+  box-shadow: var(--shadow-subtle);
+}
+
+/* ── Decorative highlights ── */
+
+.swash-underline {
+  background-image: linear-gradient(
+    transparent 60%,
+    rgba(0, 179, 169, 0.32) 60%,
+    rgba(0, 179, 169, 0.32) 92%,
+    transparent 92%
+  );
+  padding: 0 0.05em;
+}
+
+/* Teal accent dot */
+.accent-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--grad-accent);
+  flex: none;
+}
+
+.accent-dot-sm {
+  width: 4px;
+  height: 4px;
+}
+
+/* Number callout — for process steps */
+.number-callout {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--gold-deep);
+  line-height: 1;
+}
+
+/* ── Animations ── */
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rise-1 { animation-delay: 0.05s; }
+.rise-2 { animation-delay: 0.18s; }
+.rise-3 { animation-delay: 0.32s; }
+.rise-4 { animation-delay: 0.48s; }
+.rise-5 { animation-delay: 0.64s; }
+.rise-6 { animation-delay: 0.80s; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Form inputs ── */
+
+.field-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 0.4rem;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--rule);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-input:focus,
+.field-select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(0, 179, 169, 0.16);
+}
+
+.field-error {
+  color: #8a2418;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Selection ── */
+
+::selection {
+  background: rgba(52, 28, 109, 0.9);
+  color: #fff;
+}
+
+/* ── Global controls ── */
+
+button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(0, 179, 169, 0.5);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  h1 { line-height: 1.08; }
+  h2 { line-height: 1.15; }
+}
