@@ -13,15 +13,15 @@ export const SITE = {
   whatsapp: "918273625802",
   email: "deepapanwar666@gmail.com",
   proprietor: "Deepa Panwar",
-  udyamNumber: "Upcoming — to be updated after registration",
+  udyamNumber: "UDYAM-UK-05-0153516",
   address: {
-    street: "Dummy Office Address",
+    street: "First Floor, Paradise Tower, opposite Anandam, near Mahent Indresh Hospital,Chamanpuri, Patel Nagar,",
     locality: "Dehradun",
     region: "Uttarakhand",
-    postalCode: "000000",
+    postalCode: "248001",
     country: "IN",
     formatted:
-      "Dummy Office Address, Dehradun, Uttarakhand – 000000 (placeholder; update before launch)",
+      "First Floor, Paradise Tower, opposite Anandam, near Mahent Indresh Hospital, Chamanpuri, Patel Nagar, Dehradun, Uttarakhand 248001",
   },
   social: {
     instagram: "https://instagram.com/admissiondesk",
