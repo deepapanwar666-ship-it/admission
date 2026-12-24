@@ -1,20 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SITE, ANALYTICS } from "@/lib/site";
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -85,7 +72,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#123b5d",
+  themeColor: "#102f2b",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -100,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${manrope.variable} ${inter.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
         {/* Google Tag Manager */}
@@ -172,6 +159,10 @@ export default function RootLayout({
             />
           </noscript>
         ) : null}
+        <div className="site-disclaimer" role="note" aria-label="AdmissionDesk disclaimer">
+          <span className="site-disclaimer-mark" aria-hidden="true">i</span>
+          <p>AdmissionDesk is an authorised admission partner &amp; independent consultancy. This is not the official website of Graphic Era, UPES, or any listed university.</p>
+        </div>
         <Suspense>
           <GTMPageView />
         </Suspense>
