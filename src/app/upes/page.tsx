@@ -287,7 +287,7 @@ const FAQS: Array<[string, string]> = [
 export default function UpesPage() {
   return (
     <>
-      <Header />
+      <Header whatsapp={PAGE_CONTACTS.upes.whatsapp} />
       <main className="upes-root">
         {/* ================= HERO + TRUST NOTICE + ENQUIRE FORM ================= */}
         <section className="upes-hero">
