@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { ThemedLeadForm } from "@/components/college/ThemedLeadForm";
 import { HomeLeadPopup } from "@/components/HomeLeadPopup";
 
+
 export const metadata: Metadata = {
   title: "UPES Dehradun Admissions 2027 | Courses, Fees & Placements",
   description:
@@ -823,7 +824,7 @@ export default function UpesPage() {
               <p className="upes-footer-head">Speak to a Counsellor</p>
               <p className="upes-footer-line mt-3">
                 <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`}>
-                 8266963048
+                 +91-8266963048
                 </a>
               </p>
               <p className="upes-footer-line">
