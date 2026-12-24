@@ -728,3 +728,89 @@ footer .container-x { padding-block: clamp(3rem, 6vw, 5rem); }
   header.sticky > div:nth-of-type(2) .container-x { min-height: 66px; }
   header.sticky > div:nth-of-type(2) img { max-height: 48px; }
 }
+
+/* AdmissionDesk brand theme — exact supplied palette */
+:root {
+  --brand-purple: #321B78;
+  --brand-teal: #12B3A4;
+  --brand-white: #FFFFFF;
+  --brand-bg: #F7FAFC;
+  --brand-text: #171717;
+  --brand-muted: #5B6470;
+  --brand-purple-hover: #281660;
+  --brand-teal-hover: #0D968A;
+  --brand-border: #DCE4EA;
+  --brand-focus: rgba(18, 179, 164, .32);
+
+  /* Existing semantic tokens retained so existing components inherit the theme. */
+  --ivory: var(--brand-bg);
+  --ivory-deep: #EEF3F7;
+  --cream: var(--brand-white);
+  --parchment: #F0F6F8;
+  --rule: var(--brand-border);
+  --rule-soft: #E8EEF2;
+  --forest: var(--brand-purple);
+  --forest-deep: #281660;
+  --forest-ink: #20104F;
+  --moss: var(--brand-teal);
+  --sage: #9ADFD8;
+  --gold: var(--brand-teal);
+  --gold-deep: var(--brand-teal-hover);
+  --gold-soft: #D9F5F1;
+  --ink: var(--brand-text);
+  --ink-soft: #303943;
+  --muted: var(--brand-muted);
+  --background: var(--brand-bg);
+  --foreground: var(--brand-text);
+}
+
+html, body { background: var(--brand-bg); color: var(--brand-text); }
+h1, h2, h3, h4, h5, h6, .font-display, .eyebrow, .rule-ornament,
+.prose h1, .prose h2, article h1, article h2 { color: var(--brand-purple); }
+a { color: #087F75; text-underline-offset: 3px; }
+a:hover { color: var(--brand-purple); }
+
+/* Shared navigation, cards and section surfaces */
+header.sticky > div:nth-of-type(2) { background: rgba(255,255,255,.98) !important; border-color: var(--brand-border) !important; }
+header.sticky > div:nth-of-type(2) nav a,
+header.sticky > div:nth-of-type(2) nav button { color: var(--brand-text) !important; }
+header.sticky > div:nth-of-type(2) nav a:hover,
+header.sticky > div:nth-of-type(2) nav button:hover,
+header.sticky > div:nth-of-type(2) nav a[aria-current="page"] { color: var(--brand-purple) !important; background: #F0ECFA !important; }
+.section-light, .section-parchment, .card-paper, .card-elevated { background-color: var(--brand-white) !important; border-color: var(--brand-border) !important; }
+.section-dark, footer { background: var(--brand-purple) !important; color: var(--brand-white); }
+footer h1, footer h2, footer h3, footer h4, footer p, footer a { color: var(--brand-white); }
+footer a:hover { color: var(--brand-teal) !important; }
+
+/* Primary actions use teal with dark text for accessible contrast. */
+.btn-primary, button.btn-primary, a.btn-primary,
+button[type="submit"], input[type="submit"] {
+  background: var(--brand-teal) !important;
+  color: var(--brand-text) !important;
+  border: 1px solid var(--brand-teal) !important;
+}
+.btn-primary:hover, button.btn-primary:hover, a.btn-primary:hover,
+button[type="submit"]:hover, input[type="submit"]:hover {
+  background: var(--brand-teal-hover) !important; border-color: var(--brand-teal-hover) !important;
+}
+.btn-secondary { color: var(--brand-purple) !important; border-color: var(--brand-purple) !important; }
+.btn-secondary:hover { background: var(--brand-purple) !important; color: var(--brand-white) !important; }
+.btn-whatsapp { background: var(--brand-teal) !important; color: var(--brand-text) !important; }
+.btn-whatsapp:hover { background: var(--brand-teal-hover) !important; }
+
+/* Forms and keyboard accessibility */
+.field-input, .field-select, input, select, textarea { color: var(--brand-text); background: var(--brand-white); border-color: var(--brand-border); }
+.field-input:focus, .field-select:focus, input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--brand-teal) !important; box-shadow: 0 0 0 3px var(--brand-focus) !important;
+}
+:focus-visible { outline: 3px solid var(--brand-teal) !important; outline-offset: 3px; }
+button:disabled, input:disabled, select:disabled, textarea:disabled, [aria-disabled="true"] {
+  opacity: .55; cursor: not-allowed; filter: grayscale(.15);
+}
+::selection { background: var(--brand-purple); color: var(--brand-white); }
+
+/* Homepage hero and common accents */
+body:has(main > section:first-child) main > section:first-child { background: var(--brand-bg) !important; }
+body:has(main > section:first-child) main > section:first-child h1 { color: var(--brand-purple) !important; }
+.accent-dot, .upes-hero-accent { background-color: var(--brand-teal); color: var(--brand-teal) !important; }
+.tag:hover { border-color: var(--brand-teal); }
