@@ -823,7 +823,7 @@ export default function UpesPage() {
               <p className="upes-footer-head">Speak to a Counsellor</p>
               <p className="upes-footer-line mt-3">
                 <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`}>
-                  {SITE.phone}
+                 8266963048
                 </a>
               </p>
               <p className="upes-footer-line">
