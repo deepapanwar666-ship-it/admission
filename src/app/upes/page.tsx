@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import "./upes.css";
 import { Header } from "@/components/Header";
@@ -852,10 +851,7 @@ export default function UpesPage() {
               you authorize the Admission Desk Counselor Team to contact you via
               call, SMS, WhatsApp or email for admission counselling.
             </p>
-            <p>
-              UPES: University of Petroleum and Energy Studies · Dehradun,
-              Uttarakhand
-            </p>
+          
             <p>Udyam Registration Number: {SITE.udyamNumber}</p>
           </div>
         </div>
