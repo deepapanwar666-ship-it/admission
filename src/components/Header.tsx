@@ -86,8 +86,8 @@ export function Header({
           <p className="max-w-4xl text-[10.5px] leading-relaxed sm:text-[11.5px]">
             <strong className="font-semibold text-white">AdmissionDesk</strong>
             {" "}is an authorised admission partner &amp; independent
-            consultancy. This is not the official website of Graphic Era,
-            UPES, or any listed university.
+            consultancy. This is not the official website of Uttaranchal University,
+            UPES or any other listed university.
           </p>
         </div>
       </div>
