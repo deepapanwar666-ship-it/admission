@@ -59,10 +59,8 @@
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
 
-  --font-display: var(--font-manrope), "Manrope", ui-sans-serif, system-ui,
-    -apple-system, "Segoe UI", sans-serif;
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui,
-    -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: "Aptos", "Segoe UI", Arial, sans-serif;
 }
 
 html {
@@ -519,4 +517,214 @@ button, input, select, textarea {
 @media (max-width: 640px) {
   h1 { line-height: 1.08; }
   h2 { line-height: 1.15; }
+}
+
+
+/* ================================================================
+   ADMISSIONDESK — DISTINCT EDITORIAL REDESIGN
+   Warm paper, ink, evergreen and persimmon. Shared across all routes.
+   ================================================================ */
+:root {
+  --ivory: #f8f7f3;
+  --ivory-deep: #eeece5;
+  --cream: #ffffff;
+  --parchment: #f1f0e9;
+  --rule: #d9d8cf;
+  --rule-soft: #e8e6de;
+  --forest: #176b5b;
+  --forest-deep: #102f2b;
+  --forest-ink: #0c2422;
+  --moss: #4f8876;
+  --sage: #a8c2b4;
+  --gold: #d86f4b;
+  --gold-deep: #b94f31;
+  --gold-soft: #f0b49e;
+  --ink: #172b2a;
+  --ink-soft: #52625e;
+  --muted: #78827c;
+  --shadow-hairline: 0 0 0 1px rgba(18, 47, 43, .06);
+  --shadow-subtle: 0 4px 14px rgba(18, 47, 43, .06);
+  --shadow-card: 0 12px 32px rgba(18, 47, 43, .08);
+  --shadow-float: 0 20px 48px rgba(18, 47, 43, .14);
+  --shadow-modal: 0 24px 70px rgba(18, 47, 43, .22);
+}
+
+html { background: var(--ivory); scroll-padding-top: 6rem; }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+h1, h2, h3, .font-display {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.08;
+}
+.container-x { max-width: 82rem; }
+
+.site-disclaimer {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 36px;
+  padding: .48rem clamp(1rem, 3vw, 2rem);
+  background: #102f2b;
+  color: #f8f7f3;
+  text-align: center;
+  font-size: .72rem;
+  line-height: 1.45;
+  letter-spacing: .012em;
+}
+.site-disclaimer p { margin: 0; }
+.site-disclaimer-mark {
+  display: inline-flex;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-size: .68rem;
+  font-weight: 700;
+}
+
+/* Navigation */
+header.sticky { top: 0; }
+header.sticky > div:nth-of-type(2) {
+  background: rgba(255,255,255,.96) !important;
+  border-bottom: 1px solid #e4e3db !important;
+  box-shadow: 0 8px 24px rgba(17, 42, 37, .045) !important;
+}
+header.sticky > div:nth-of-type(2) nav a,
+header.sticky > div:nth-of-type(2) nav button { color: #344b45 !important; font-weight: 600; }
+header.sticky > div:nth-of-type(2) nav a:hover,
+header.sticky > div:nth-of-type(2) nav button:hover { color: var(--forest) !important; background: #edf3ef !important; }
+.btn-primary,
+button.btn-primary,
+a.btn-primary {
+  background: var(--gold) !important;
+  color: #fff !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  transition: background .2s ease, transform .2s ease;
+}
+.btn-primary:hover,
+button.btn-primary:hover,
+a.btn-primary:hover { background: var(--gold-deep) !important; transform: translateY(-1px); }
+.btn-whatsapp { border-radius: 5px !important; }
+
+/* Homepage hero: editorial layout and restrained accent */
+body:has(main > section:first-child) main > section:first-child {
+  background: #f1f0e9 !important;
+}
+body:has(main > section:first-child) main > section:first-child .container-x {
+  min-height: 560px;
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+body:has(main > section:first-child) main > section:first-child h1 {
+  color: #102f2b !important;
+  max-width: 690px;
+  font-size: clamp(2.8rem, 5.2vw, 5rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.055em !important;
+}
+body:has(main > section:first-child) main > section:first-child p {
+  color: #586963;
+}
+body:has(main > section:first-child) main > section:first-child .container-x > div:last-child > div:last-child {
+  border-radius: 6px !important;
+  box-shadow: 18px 18px 0 #d8e2d8, 0 22px 55px rgba(17, 47, 43, .16) !important;
+}
+body:has(main > section:first-child) main > section:first-child .container-x > div:last-child > div:last-child img {
+  filter: saturate(.88);
+}
+
+/* Shared section rhythm and cards */
+main > section { scroll-margin-top: 6rem; }
+.section-light, .section-parchment { background: #f1f0e9 !important; }
+.card-paper, .card-elevated {
+  border: 1px solid #e5e3da !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(16,47,43,.055) !important;
+}
+.card-paper:hover, .card-elevated:hover { box-shadow: 0 16px 34px rgba(16,47,43,.10) !important; }
+.section-dark { background: #102f2b !important; }
+.field-input, .field-select, input, select, textarea { border-radius: 5px !important; }
+.field-input:focus, .field-select:focus { border-color: var(--forest) !important; box-shadow: 0 0 0 3px rgba(23,107,91,.12) !important; }
+
+/* UPES landing page: remove condensed blue treatment, keep all content intact */
+.upes-root {
+  --upes-navy: #102f2b !important;
+  --upes-navy-deep: #0c2422 !important;
+  --upes-yellow: #d86f4b !important;
+  --upes-yellow-soft: #f8e2d9 !important;
+  --upes-gray: #f1f0e9 !important;
+  --upes-rule: #e5e3da !important;
+  --upes-text: #172b2a !important;
+  --upes-muted: #66736d !important;
+  font-family: var(--font-sans) !important;
+}
+.upes-root h1, .upes-root h2, .upes-root h3, .upes-root h4, .upes-root h5 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -.035em !important;
+}
+.upes-hero { background: #102f2b !important; }
+.upes-hero-title { font-size: clamp(3rem, 6vw, 5.4rem) !important; line-height: 1 !important; }
+.upes-hero-accent { color: #f0a187 !important; }
+.upes-hero-card { border-radius: 6px !important; box-shadow: 0 22px 55px rgba(0,0,0,.2) !important; }
+.upes-btn-primary, .upes-hero-card-cta { background: #d86f4b !important; border-radius: 5px !important; }
+.upes-section { padding-block: clamp(3.5rem, 7vw, 6rem) !important; }
+.upes-stats-card, .upes-root .upes-card { border-radius: 6px !important; box-shadow: 0 8px 26px rgba(16,47,43,.07) !important; }
+
+/* Uttaranchal University landing page: unify typography and neutral surfaces */
+.uu-root, .uu2-root { font-family: var(--font-sans) !important; color: #172b2a !important; }
+.uu-root h1, .uu-root h2, .uu-root h3, .uu-root h4, .uu-root h5 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -.035em !important;
+}
+.uu-root .uu2-campus-hero { background-color: #102f2b !important; }
+.uu-root .uu2-apply-btn, .uu-root button, .uu-root .uu-apply-btn { border-radius: 5px !important; }
+.uu-root section { scroll-margin-top: 6rem; }
+
+/* Content pages, blog and legal pages */
+.prose h1, .prose h2, article h1, article h2 { color: #102f2b; }
+a { text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid rgba(216,111,75,.55) !important; outline-offset: 3px; }
+::selection { background: #d7e6dc; color: #102f2b; }
+
+@media (max-width: 640px) {
+  .site-disclaimer { align-items: flex-start; justify-content: flex-start; text-align: left; font-size: .65rem; padding-block: .55rem; }
+  .site-disclaimer-mark { margin-top: 1px; }
+  body:has(main > section:first-child) main > section:first-child .container-x { min-height: auto; }
+}
+
+
+/* Refined shared header and footer surfaces */
+header.sticky > div:nth-of-type(2) .container-x { min-height: 76px; }
+header.sticky > div:nth-of-type(2) img { max-height: 54px; }
+header.sticky .btn-primary { font-size: .82rem !important; letter-spacing: .01em; }
+footer { background: #0c2422 !important; }
+footer a:hover { color: #f0a187 !important; }
+footer .container-x { padding-block: clamp(3rem, 6vw, 5rem); }
+
+/* Keep university page headers legible against their own hero designs */
+.upes-root header.sticky,
+.uu-root header.sticky { position: sticky; top: 0; }
+.upes-root header.sticky > div:nth-of-type(2),
+.uu-root header.sticky > div:nth-of-type(2) { background: rgba(255,255,255,.97) !important; }
+
+@media (max-width: 767px) {
+  header.sticky > div:nth-of-type(2) .container-x { min-height: 66px; }
+  header.sticky > div:nth-of-type(2) img { max-height: 48px; }
 }
