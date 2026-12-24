@@ -53,6 +53,10 @@ export const PAGE_CONTACTS = {
     phone: "+91 6397-398464",
     whatsapp: "916397398464",
   },
+  upes: {
+  phone: "+91 8266963048",
+  whatsapp: "918266963048",
+},
 } as const;
 
 export const ANALYTICS = {
