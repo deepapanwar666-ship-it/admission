@@ -90,7 +90,7 @@ export function Hero() {
             </span>
             <div>
               <p className="text-sm font-extrabold leading-tight text-[color:var(--forest-deep)]">
-                12,000+ students
+                100+ students
               </p>
               <p className="text-xs font-medium text-[color:var(--muted)]">
                 guided to the right campus
