@@ -3089,3 +3089,13 @@ body:has(.uu-root)::before {
 /* Soft override — make body bg white for this page */
 .uu2-root.uu-root { background: #ffffff; }
 
+
+/* AdmissionDesk shared brand palette */
+.uu-root, .uu2-root { color: #171717 !important; }
+.uu-root h1, .uu-root h2, .uu-root h3, .uu-root h4, .uu-root h5,
+.uu2-root h1, .uu2-root h2, .uu2-root h3, .uu2-root h4, .uu2-root h5 { color: #321B78 !important; }
+.uu-root .uu2-campus-hero { background-color: #321B78 !important; }
+.uu-root .uu2-apply-btn, .uu-root .uu-apply-btn, .uu2-root button[type="submit"] { background: #12B3A4 !important; color: #171717 !important; border-color: #12B3A4 !important; }
+.uu-root .uu2-apply-btn:hover, .uu-root .uu-apply-btn:hover { background: #0D968A !important; }
+.uu-root a, .uu2-root a { color: #087F75; }
+.uu-root a:hover, .uu2-root a:hover { color: #321B78; }
