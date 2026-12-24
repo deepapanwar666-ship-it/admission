@@ -345,7 +345,7 @@ export default function UpesPage() {
                 <div className="upes-hero-form-card" id="enquire">
                   <span className="upes-eyebrow-light">Enquire Now</span>
                   <h2 className="upes-form-title" style={{ marginTop: "0.5rem" }}>
-                    Talk to a UPES Counsellor
+                    Talk to an Education Counsellor
                   </h2>
                   <p className="upes-form-kicker">
                     Our advisor will call you shortly — programme, eligibility,
