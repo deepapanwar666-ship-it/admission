@@ -322,8 +322,7 @@ export default function UpesPage() {
                     <strong>Trust &amp; Partnership Notice:</strong>{" "}
                     AdmissionDesk is an authorised admission partner &amp;
                     independent consultancy. This is not the official website of
-                    Graphic Era, UPES, or any listed university. Final admission
-                    is subject to official UPES eligibility criteria, merit list,
+                    UPES. Final admission is subject to official UPES eligibility criteria, merit list,
                     documentation and seat availability.
                   </p>
                 </div>
