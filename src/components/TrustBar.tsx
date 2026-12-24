@@ -1,8 +1,8 @@
 import { GraduationCap, Trophy, ShieldCheck } from "lucide-react";
 
 const TRUST_ITEMS = [
-  { icon: GraduationCap, value: "12,000+", label: "Students Guided" },
-  { icon: Trophy, value: "5+ Years", label: "Experience" },
+  { icon: GraduationCap, value: "100+", label: "Students Guided" },
+  { icon: Trophy, value: "1+ Years", label: "Experience" },
   { icon: ShieldCheck, value: "No Hidden Charges", label: "Transparent & Honest Guidance" },
 ];
 
