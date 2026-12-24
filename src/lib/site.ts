@@ -15,13 +15,13 @@ export const SITE = {
   proprietor: "Deepa Panwar",
   udyamNumber: "UDYAM-UK-05-0153516",
   address: {
-    street: "First Floor, Paradise Tower, opposite Anandam, near Mahent Indresh Hospital,Chamanpuri, Patel Nagar,",
-    locality: "Dehradun",
-    region: "Uttarakhand",
-    postalCode: "248001",
+    street: "Hausainpur Bopara",
+    locality: "Muzaffarnagar",
+    region: "UttarPradesh",
+    postalCode: "251203",
     country: "IN",
     formatted:
-      "First Floor, Paradise Tower, opposite Anandam, near Mahent Indresh Hospital, Chamanpuri, Patel Nagar, Dehradun, Uttarakhand 248001",
+      "Hausainpur Bopara, Muzaffarnagar, Uttar Pradesh - 251203",
   },
   social: {
     instagram: "https://instagram.com/admissiondesk",
