@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Suspense } from "react";
 import { ThemedLeadForm } from "@/components/college/ThemedLeadForm";
 import { HomeLeadPopup } from "@/components/HomeLeadPopup";
+import { SITE, PAGE_CONTACTS } from "@/lib/site";
 
 
 export const metadata: Metadata = {
