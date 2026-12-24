@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+
 import type { Metadata } from "next";
 import "./upes.css";
 import { Header } from "@/components/Header";
