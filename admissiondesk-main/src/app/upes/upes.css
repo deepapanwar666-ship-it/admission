@@ -1889,3 +1889,11 @@ body:has(.upes-root)::before {
     padding: 1.25rem;
   }
 }
+
+/* AdmissionDesk shared brand palette */
+.upes-root { --upes-navy: #321B78; --upes-navy-deep: #281660; --upes-yellow: #12B3A4; --upes-yellow-soft: #D9F5F1; --upes-gray: #F7FAFC; --upes-rule: #DCE4EA; --upes-text: #171717; --upes-muted: #5B6470; }
+.upes-root .upes-hero, .upes-root [class*="hero"] { --upes-navy: #321B78; }
+.upes-root .upes-btn-primary, .upes-root .upes-hero-card-cta { background: #12B3A4 !important; color: #171717 !important; border-color: #12B3A4 !important; }
+.upes-root .upes-btn-primary:hover, .upes-root .upes-hero-card-cta:hover { background: #0D968A !important; }
+.upes-root a { color: #087F75; }
+.upes-root a:hover { color: #321B78; }
