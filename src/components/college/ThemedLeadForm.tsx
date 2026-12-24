@@ -328,7 +328,7 @@ export function ThemedLeadForm({
 
       {/* Disclaimer — always shown above the submit button */}
       <p className="upes-form-disclaimer">
-        <strong>Disclaimer:</strong> AdmissionDesk is an authorised admission
+        <strong>Disclaimer:</strong> Admission Desk is an authorised admission
         partner &amp; independent consultancy — not the official website of any
         university. Final admission depends on the university&apos;s official
         eligibility criteria, merit list, documentation and seat availability.
