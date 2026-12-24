@@ -9,8 +9,8 @@ export const SITE = {
   city: "Dehradun",
   region: "Uttarakhand",
   country: "India",
-  phone: "+91 82736 25802",
-  whatsapp: "918273625802",
+  phone: "+91 8266963048",
+  whatsapp: "918266963048",
   email: "deepapanwar666@gmail.com",
   proprietor: "Deepa Panwar",
   udyamNumber: "UDYAM-UK-05-0153516",
@@ -38,8 +38,8 @@ export const CTA_BOOK_COUNSELLING = "Submit Now" as const;
 
 export const PAGE_CONTACTS = {
   home: {
-    phone: "+91 82736 25802",
-    whatsapp: "918273625802",
+    phone: "+91 8266963048",
+    whatsapp: "918266963048",
   },
   uttaranchal: {
     phone: "+91 82736 25802",
