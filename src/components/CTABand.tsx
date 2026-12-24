@@ -25,7 +25,7 @@ export function CTABand() {
             Book Free Counselling
           </button>
           <a
-            href={`https://wa.me/918273625802?text=${encodeURIComponent(
+            href={`https://wa.me/918266963048?text=${encodeURIComponent(
               "Hi, I need help choosing a college."
             )}`}
             className="btn-whatsapp text-sm md:text-base py-3 md:py-3.5 px-5 md:px-7"
