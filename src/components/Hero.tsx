@@ -21,7 +21,7 @@ export function Hero() {
           {/* Teal pill badge */}
           <p className="rise rise-1 mb-5 inline-flex items-center gap-2 rounded-full border border-[rgba(0,179,169,0.35)] bg-[rgba(0,179,169,0.08)] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[color:var(--gold-deep)] sm:text-xs">
             <span className="accent-dot accent-dot-sm" aria-hidden />
-            Admissions 2026 · Free Guidance
+            Admissions 2027 · Free Guidance
           </p>
 
           <h1 className="rise rise-2 max-w-[760px] text-[clamp(2.5rem,5.4vw,4.3rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-[color:var(--forest-deep)]">
