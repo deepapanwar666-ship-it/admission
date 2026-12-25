@@ -65,6 +65,6 @@ export const ANALYTICS = {
   gtmId: process.env.NEXT_PUBLIC_GTM_ID || "",
   // Hardcoded intentionally — do NOT read from env, so a stale hosting variable
   // (e.g. the old AW-7670236737) can never override the correct conversion.
-  googleAdsId: "",
-  googleAdsConversionLabel: "",
+  googleAdsId: "AW-1865387823",
+  googleAdsConversionLabel: "Ntq9CLWgutQdEN-v7r5F",
 } as const;
